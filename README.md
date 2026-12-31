@@ -184,6 +184,7 @@ npm ci
 npm test
 npm run typecheck
 npm run site    # rebuild the library used by the demo page in docs/
+npm run deploy  # maintainers: publish the committed docs/ folder to the gh-pages branch
 ```
 
 Bug reports are welcome, above all a scenario where `check` passes and should not. A new classic bug for the demo is a good first contribution: add it to [`docs/scenarios.js`](docs/scenarios.js), and the tests check that it breaks and that its fix holds.
