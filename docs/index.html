@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>unlucky: every order your async code can run in</title>
+    <meta name="description" content="Runs your async JavaScript in every possible order and shows you the one that breaks it." />
+    <meta property="og:title" content="Your async code isn’t correct. It’s just been lucky." />
+    <meta property="og:description" content="See every order your async JavaScript can run in, and the ones that break it." />
+    <meta property="og:image" content="https://pramatma.github.io/unlucky/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 8h5l8-5M6 8l8 5' fill='none' stroke='%23d63a1e' stroke-width='2.5'/></svg>" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Your async code isn’t correct.<br /><em>It’s just been lucky.</em></h1>
+        <p>unlucky runs it in every possible order and shows you the ones that break.</p>
+      </div>
+      <a class="repo" href="https://github.com/pramatma/unlucky">Source and docs on GitHub</a>
+    </header>
+
+    <main>
+      <nav id="scenarios" aria-label="Scenarios"></nav>
+
+      <section class="intro" aria-label="Scenario">
+        <p id="story"></p>
+        <div class="bar">
+          <div class="switch" role="group" aria-label="Version">
+            <button type="button" id="broken" aria-pressed="true">With the bug</button>
+            <button type="button" id="fixed" aria-pressed="false">Fixed</button>
+          </div>
+          <button type="button" id="run">Run my changes</button>
+        </div>
+      </section>
+
+      <section class="code" aria-label="Code">
+        <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Scenario code, editable"></textarea>
+      </section>
+
+      <section class="map" aria-label="Every timeline">
+        <h2 id="verdict" aria-live="polite">Running…</h2>
+        <p id="detail"></p>
+        <canvas id="tree" aria-hidden="true"></canvas>
+        <div class="pick">
+          <label for="slider" id="which">Timeline 1</label>
+          <input type="range" id="slider" min="1" max="1" value="1" />
+          <button type="button" id="next">Next broken one</button>
+        </div>
+        <label class="reduce"><input type="checkbox" id="reduce" /> Skip orders that can’t make a difference</label>
+      </section>
+
+      <section class="lanes" aria-label="Chosen timeline">
+        <h2 id="outcome"></h2>
+        <div class="scroll"><table id="lanes"></table></div>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

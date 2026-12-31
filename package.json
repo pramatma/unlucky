@@ -1,0 +1,50 @@
+{
+  "name": "unlucky",
+  "version": "0.1.0",
+  "description": "Runs your async code in every possible order and shows you the one that breaks it.",
+  "keywords": [
+    "race-condition",
+    "concurrency",
+    "testing",
+    "async",
+    "model-checking",
+    "deadlock",
+    "deterministic",
+    "typescript"
+  ],
+  "homepage": "https://pramatma.github.io/unlucky/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pramatma/unlucky.git"
+  },
+  "bugs": "https://github.com/pramatma/unlucky/issues",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts examples/*.test.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "site": "npm run build && node scripts/site.ts",
+    "hero": "node scripts/hero.ts",
+    "bench": "node scripts/bench.ts",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
