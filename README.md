@@ -165,7 +165,7 @@ Run `npm run bench` to get this table yourself.
 
 ## Limits
 
-- **It only sees its own steps.** Timers, network calls and real databases are outside its control, and it tells you when a task waits for one. Test with fakes.
+- **It only sees its own steps.** Timers, network calls and real databases are outside its control, and it tells you when a task is stuck waiting for one. A very short timer can finish before it looks, and then it goes unnoticed. Test with fakes.
 - **Shared state must go through a step.** If two tasks change a plain variable that also decides what happens next, unlucky may skip an order that matters. Use `world.value`, or pass `reduce: false`.
 - **It models your fake, not your database.** Real isolation levels can behave in ways that a simple fake does not.
 - **Keep scenarios small.** Two or three tasks with a few steps each find most bugs. Beyond that, the number of orders grows very quickly.

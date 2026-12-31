@@ -146,10 +146,11 @@ test('steps in parallel inside one task are explored too', async () => {
 });
 
 test('explains things it cannot control', async () => {
-  const timer = await explore((world) => {
-    world.task('t', () => new Promise((resolve) => setTimeout(resolve, 5)));
+  // Not a real timer: on a slow machine a short one can finish before anyone looks.
+  const outside = await explore((world) => {
+    world.task('t', () => new Promise(() => {}));
   });
-  assert.equal(timer.failure?.kind, 'uncontrolled');
+  assert.equal(outside.failure?.kind, 'uncontrolled');
 
   let runs = 0;
   await assert.rejects(
